@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kumpulan Resep Masakan Bunda</title>
+<meta name="description" content="Koleksi 84 e-book resep masakan, kue, MPASI, dan minuman. Klik untuk membuka setiap judul.">
+<style>
+  :root {
+    --green-deep: #0b3d24;
+    --green-mid: #114a2c;
+    --gold: #e8b923;
+    --gold-soft: #f5d876;
+    --cream: #fbf3d9;
+    --cream-dim: #f1e6bd;
+    --ink: #16351f;
+    --shadow: rgba(0,0,0,0.25);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 15% 0%, #145232 0%, transparent 45%),
+      radial-gradient(circle at 85% 10%, #0f4a2a 0%, transparent 40%),
+      linear-gradient(180deg, var(--green-deep) 0%, #0a3320 100%);
+    color: var(--cream);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+  }
+
+  .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 20px 80px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 34px;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold-soft);
+    text-transform: uppercase;
+    border: 1px solid rgba(232,185,35,0.5);
+    border-radius: 999px;
+    padding: 6px 18px;
+    margin-bottom: 22px;
+  }
+
+  h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    line-height: 1.15;
+    margin: 0 auto 16px;
+    max-width: 900px;
+    font-weight: 800;
+    background: linear-gradient(180deg, var(--gold-soft) 0%, var(--gold) 55%, #b9860f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 2px 0 rgba(0,0,0,0.15);
+    letter-spacing: 0.5px;
+  }
+
+  .subtitle {
+    color: var(--cream-dim);
+    font-size: 16px;
+    margin: 0 0 28px;
+    opacity: 0.85;
+  }
+
+  .divider {
+    width: 220px;
+    height: 3px;
+    margin: 0 auto 30px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    border-radius: 3px;
+  }
+
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+
+  .stat-pill {
+    background: rgba(232,185,35,0.12);
+    border: 1px solid rgba(232,185,35,0.35);
+    color: var(--gold-soft);
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .search-box {
+    max-width: 480px;
+    margin: 0 auto 44px;
+    position: relative;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 14px 20px 14px 46px;
+    border-radius: 999px;
+    border: 1px solid rgba(232,185,35,0.4);
+    background: rgba(6,38,22,0.65);
+    color: var(--cream);
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .search-box input::placeholder { color: rgba(251,243,217,0.5); }
+
+  .search-box input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(232,185,35,0.2);
+  }
+
+  .search-box .search-icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: var(--gold);
+    pointer-events: none;
+  }
+
+  #result-count {
+    text-align: center;
+    color: var(--cream-dim);
+    font-size: 13px;
+    margin: -30px 0 30px;
+    opacity: 0.75;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    position: relative;
+    background: linear-gradient(180deg, var(--cream) 0%, var(--cream-dim) 100%);
+    border: 2px solid var(--gold);
+    border-radius: 22px;
+    padding: 26px 18px 22px;
+    text-align: center;
+    box-shadow: 0 8px 18px var(--shadow);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 26px rgba(0,0,0,0.35);
+  }
+
+  .card-num {
+    position: absolute;
+    top: -12px;
+    right: -10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(160deg, #c9820f, #a8630a);
+    color: #fff6df;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+  }
+
+  .card-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: rgba(232,185,35,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+
+  .card-icon svg { width: 26px; height: 26px; }
+
+  .card-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 18px;
+    line-height: 1.35;
+    min-height: 38px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-btn {
+    margin-top: auto;
+    display: inline-block;
+    background: linear-gradient(180deg, var(--gold-soft), var(--gold));
+    color: #17300f;
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 999px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: filter 0.15s ease, transform 0.15s ease;
+  }
+
+  .card-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  .empty-state {
+    display: none;
+    text-align: center;
+    color: var(--cream-dim);
+    padding: 60px 0;
+    font-size: 15px;
+  }
+
+  footer {
+    text-align: center;
+    color: rgba(251,243,217,0.5);
+    font-size: 12.5px;
+    margin-top: 60px;
+  }
+
+  @media (max-width: 480px) {
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card { padding: 20px 12px 18px; border-radius: 18px; }
+    .card-title { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="eyebrow">Perpustakaan Digital</span>
+      <h1>Kumpulan Resep<br>Masakan Bunda</h1>
+      <p class="subtitle">🍲 Koleksi Resep Masakan, Kue &amp; MPASI Terlengkap untuk Dapur Bunda 🍲</p>
+      <div class="divider"></div>
+      <div class="stats">
+        <span class="stat-pill">84 Judul E-Book</span>
+        <span class="stat-pill">Format Google Drive</span>
+        <span class="stat-pill">Akses Gratis</span>
+      </div>
+    </header>
+
+    <div class="search-box">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+        <path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input type="text" id="searchInput" placeholder="Cari judul resep..." autocomplete="off">
+    </div>
+    <p id="result-count"></p>
+
+    <section class="grid" id="grid">
+      <article class="card" data-title="25 resep aneka olahan seafood">
+        <div class="card-num">1</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">25 resep aneka olahan seafood</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1KfD4NN0YRoawjeJO37tBeQfK-UypWX2U/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="25 resep chinese food">
+        <div class="card-num">2</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">25 resep Chinese food</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1e3K0Nx94pDtwuRHleB4lWpOMDRv2HugE/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="25 resep sajian pepes lauk kukus">
+        <div class="card-num">3</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">25 resep sajian pepes lauk kukus</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1AfInnIrP8laxUGScvUK_lNnkBqxtLNbE/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="30 hari mahir memasak mpasi homemade">
+        <div class="card-num">4</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">30 hari mahir memasak MPASI homemade</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1fyPsPdRrvA72vu4aXuQCL87Y2_FBneSM/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="30 resep kue kering untuk lebaran">
+        <div class="card-num">5</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">30 resep kue kering untuk lebaran</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1O_fZZApK5by3nLrrfTJVasY9FQtZHTRB/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="40 resep camilan khas sunda">
+        <div class="card-num">6</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">40 resep camilan khas Sunda</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1xAwU9pcCBbvHx17SGU3vyqv-Wb5mrW0F/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="46 variasi nasi goreng">
+        <div class="card-num">7</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">46 variasi nasi goreng</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1HhsT22Wvi3gPOZOks0qYBC7HK7nT0nQ_/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="50 menu bekal kantor hits">
+        <div class="card-num">8</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">50 menu bekal kantor hits</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1sZ9MtvQdtfvLEOyLb22Z1jQmZZ5UIRAT/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="50 resep hidangan lezat siap saji dalam 30 menit">
+        <div class="card-num">9</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">50 resep hidangan lezat siap saji dalam 30 menit</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1qRLIM0E_dFj1ASOrEuyFUM7mGcBngOTq/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="50 resep sehat makanan lezat serba kukus">
+        <div class="card-num">10</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">50 resep sehat makanan lezat serba kukus</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1FRpoYZcqbY9hzVwerH7IuYVy-kS0_ITt/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="70 stay-at-home japanese recipe easy and delicios">
+        <div class="card-num">11</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">70 stay-at-home japanese recipe easy and delicios</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1qgVe8XjMA4EOJqdn6BvYjIBLW7makDQU/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="100 cookies">
+        <div class="card-num">12</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">100 cookies</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1xiDtS6uqdry0GUwQsy08U0TaeNCj4Jpf/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="100 resep lezat serba ikan seafood">
+        <div class="card-num">13</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">100 resep lezat serba ikan seafood</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1esYJrPstrNEYf_6W8Rlt0Djao2uRtAX-/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="100 resep sate nusantara">
+        <div class="card-num">14</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">100 resep sate nusantara</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1ApqS5OT1OW0BeNMJSJ93WpZhAyD13hCw/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="100 resep tumisan ala rumahan">
+        <div class="card-num">15</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">100 resep tumisan ala rumahan</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/17XI1VJVlCP9hXM-o8VViA5BSxiyQ0kRu/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="120 jus dahsyat buah sayuran ampuh">
+        <div class="card-num">16</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">120 jus dahsyat buah sayuran ampuh</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1TPukV3qsiLskIAaITWURBTuJuYrdxRC-/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="125 resep masakan pilihan">
+        <div class="card-num">17</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">125 resep masakan pilihan</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1BHs3xOELQMc9c38quPRJAS7FhUFqYeZ7/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="350 resep mpasi &amp; makanan sehat">
+        <div class="card-num">18</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">350 resep MPASI &amp; makanan sehat</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/14sN-djBHolR5qwPpUZGQV9fOZq9TnEMT/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="378 resep jus &amp; ramuan herbal">
+        <div class="card-num">19</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">378 resep jus &amp; ramuan herbal</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1jvu9eoOxx3xsGYEnuICuQrHHiPutP10P/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="400 resep kue minuman terfavorit">
+        <div class="card-num">20</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">400 resep kue minuman terfavorit</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/17Vgghi4hZsd7LnvUS_yMvadqL53OBCHX/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="424 resep lauk">
+        <div class="card-num">21</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">424 resep lauk</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1nG_qYDjUeQGc-CjAzC0iHN7j1oyYCUXT/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="493 resep ramuan herbal berkhasiat">
+        <div class="card-num">22</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">493 resep ramuan herbal berkhasiat</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1dYcI5gDXdyjLFfdKBx22LT6ynk_8VBj0/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="500 resep kue masakan koleksi kursus masak">
+        <div class="card-num">23</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">500 resep kue masakan koleksi kursus masak</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1qXH-w8Gf69O-CcDEkn26UgJ3JR1EHfL0/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="500 resep masakan terfavorit">
+        <div class="card-num">24</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">500 resep masakan terfavorit</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/174iO520Zv0eIkCo3ONBoNlUss2XmuJT0/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="1000 resep masakan kue sisca">
+        <div class="card-num">25</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">1000 resep masakan kue sisca</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1NNeBMX29YpruV_HUpj0x445P4DpsNRD1/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="1200 resep masakan dan kue legendaris pusaka">
+        <div class="card-num">26</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">1200 resep masakan dan kue legendaris pusaka</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1o7_WvoRxW7cQMfE6NyBOaVdCYyG41GPC/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="aneka resep jus sehat">
+        <div class="card-num">27</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Aneka resep jus sehat</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/13h9jJ-fO_taO6SlyjRpMQI-IIvZB_h70/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="bento looking good your bento companion">
+        <div class="card-num">28</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Bento looking good your bento companion</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1p6Xj44kpKiQBDV37-n5qSgqnOkXZN0CL/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="buku lengkap aneka cake">
+        <div class="card-num">29</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Buku lengkap aneka cake</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1yzLi82MzhRjUs2vggdksRXTAQ1E704Ic/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="buku panduan resep mpasi">
+        <div class="card-num">30</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Buku panduan resep MPASI</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1joGdDcpWucsI18hVn_IdSMexPdQzqaPx/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="debm diet enak, bahagia, dan menyenangkan">
+        <div class="card-num">31</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">DEBM DIET ENAK, bahagia, dan menyenangkan</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1TtCvPGac_YBRdyNwzPt54eRMj8F2h-FN/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="diet katogenik panduan resep sehat">
+        <div class="card-num">32</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Diet katogenik panduan resep sehat</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1xY0He3ZMhJheT1q795j7HGcHrPnxhj-h/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="diet kenyang dengan cooking hypnotheraphy">
+        <div class="card-num">33</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Diet kenyang dengan cooking hypnotheraphy</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/16LJVa3l-bOIY6vzgIuKb1Nl2BjiARrsw/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="go kitchen 2 - 75 resep masakan cake dessert">
+        <div class="card-num">34</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Go kitchen 2 - 75 resep masakan cake dessert</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1IRd2iDaLqKWc5TiuAcpqENNGxABzZO8h/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="go kitchen">
+        <div class="card-num">35</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Go kitchen</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1bX0HnGmj_n44Yn-WSXvhOMtSwxAGLeuD/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="gudetama the official cookbook recipes">
+        <div class="card-num">36</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Gudetama the official cookbook recipes</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/13lQ1WWS7PKhnYcBukLIXbYN1A2bMm-ie/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="hidangan nasi ala sisca soewitomo">
+        <div class="card-num">37</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Hidangan nasi ala Sisca soewitomo</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1Pta72Xt-_jOMjFhtEXtiVwPYO35G99qM/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="hidangan resto ala sisca soewitomo">
+        <div class="card-num">38</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Hidangan resto ala Sisca soewitomo</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1yjnRJvffW5lsVIq6w-suFo9Qz2wy-66i/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="japanese cookbook for everyday cooking easy">
+        <div class="card-num">39</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Japanese cookbook for everyday cooking easy</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1jf1oALODL-qf5zb2LiXQ1oGDznW8wlz2/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="japanese dessert cookbook - the most">
+        <div class="card-num">40</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Japanese dessert cookbook - the most</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1bUWgx44yyHpPN9L9G8cNRG5JVeL9dPtT/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="japanese dessert recipes - how to create">
+        <div class="card-num">41</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Japanese dessert recipes - how to create</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1-o9rz2FglZlqo4X29-vQiaLb4EDG3bfw/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="japanese home cooking learn how to prepare">
+        <div class="card-num">42</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Japanese home cooking learn how to prepare</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1yjD7cwe5PG5an7EXus85pohdwrZyaw7Q/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="judy joo&#x27;s korean soul food">
+        <div class="card-num">43</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Judy joo&#x27;s korean soul food</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1uLEfUydZizcLaAlIp1YqhwcKgcTO9yZH/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="k-food korean home cooking and street food">
+        <div class="card-num">44</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">K-food Korean home cooking and street food</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1_7PbQtwlruX5cmKfoECWS50hUS3N6WYu/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="kimchi">
+        <div class="card-num">45</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Kimchi</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1UcK0fepH8ovrJbTVZk72ScnyoZwLtA-0/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="koleksi 120 resep masakan ayam">
+        <div class="card-num">46</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Koleksi 120 resep masakan ayam</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1nmqGYvloCnNZ6d5AxD8NnbR_btWkqjJV/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="koleksi 120 resep masakan ikan">
+        <div class="card-num">47</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Koleksi 120 resep masakan ikan</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/187iZ4ko-SRZeG3RUHQpp4HjGfs9r7npA/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="koleksi 120 resep masakan sapi">
+        <div class="card-num">48</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Koleksi 120 resep masakan sapi</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1z5Ccut3CuMLrVH6aHu9CptNKA3AhznPQ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="korean cookbook 101 easy delicios korean">
+        <div class="card-num">49</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Korean cookbook 101 easy delicios korean</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1fbJEW6bzrTjS3iMivCVmTcVepeSBkvAZ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="korean cookbook for beginners 100+">
+        <div class="card-num">50</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Korean cookbook for beginners 100+</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1LiBrvcgWNwOP5GSfJZyAVbN3Q4y3fX_Q/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="kumpulan resep mpasi harian">
+        <div class="card-num">51</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Kumpulan resep MPASI harian</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1f4CIesk4WWsaZGoDekrGUmXoVqV8Vfl-/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="kyotofu uniquely delicios japanese dessert">
+        <div class="card-num">52</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Kyotofu uniquely delicios Japanese dessert</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1Mj3rVQ-b5X3wzIPtDag2WBdY2CCE2oz5/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="let&#x27;s cook japanese food everyday recipes">
+        <div class="card-num">53</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Let&#x27;s cook japanese food everyday recipes</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1RYDkI2Q5qUMVa0v_O2UKZFQ96svo2gXX/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="makan sehat itu mudah 101 resep masakan rumahan sederhana">
+        <div class="card-num">54</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Makan sehat itu mudah 101 resep masakan rumahan sederhana</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1Lyc7aPpcvs7aGSr6yfx5mQwklkL52QoV/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="makan sehat itu mudah 101 resep masakan rumahan sederhana (edisi lain)">
+        <div class="card-num">55</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Makan sehat itu mudah 101 resep masakan rumahan sederhana (edisi lain)</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1aojV5Ryiq0gEsRRmiWPns3hzoF4gv4ke/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="masakan ikan paling digemari ala sisca soewitomo">
+        <div class="card-num">56</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Masakan ikan paling digemari ala Sisca Soewitomo</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/12aerAcPKpXrtIAvs4nmTi46Wrya80ueM/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="mastering the art of japanese home cooking">
+        <div class="card-num">57</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Mastering the art of japanese home cooking</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1eKKhZyGCeV6yB69ur9NVv_oyr-igGrWK/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="mochi magic 50 traditional an modern recipes">
+        <div class="card-num">58</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Mochi magic 50 traditional an modern recipes</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1bcm8SiUVJcX9cRxSDIxArofzdoqIJliE/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="modern asian baking at home">
+        <div class="card-num">59</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Modern asian baking at home</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1aFX6B2dN2MXSuJJ0JMHXetneNz1VHP7S/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="ramen cookbook quick and easy japanese">
+        <div class="card-num">60</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Ramen cookbook quick and easy japanese</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1i6SQ1pO6bHC2ZsYAw1aAH_nJPx51kVKW/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="resep ala dapur ibu diaspora">
+        <div class="card-num">61</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Resep ala dapur ibu diaspora</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1wRSBUrQb4QJaINTXAgmBKrmS37XVpNeU/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="resep autentik pempek palembang">
+        <div class="card-num">62</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Resep autentik pempek palembang</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1x0I7Tl0AWmhFJqX6ucvvjA9QuVeCp6E_/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="resep favorit ny.-liem">
+        <div class="card-num">63</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Resep favorit ny.-liem</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1w4D5cgSiKLMEkRXH1KUa6PSOs6fujvpQ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="resep masakan keluarga sehat 2">
+        <div class="card-num">64</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Resep masakan keluarga sehat 2</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1aq1uXVDW92Ggr84WOLr4jhPUn-FYVJi7/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="resep masakan keluarga sehat 2 (edisi lain)">
+        <div class="card-num">65</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Resep masakan keluarga sehat 2 (edisi lain)</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1B4Gv980SvWJjcvMpO0-6V8VwF9BKWNug/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="resep masakan telur rendah karbo">
+        <div class="card-num">66</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Resep masakan telur rendah karbo</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1spbl8rKZilAWknKM6JMp4lWdtD8FvjYM/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="resep masakan telur rendah karbo (edisi lain)">
+        <div class="card-num">67</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Resep masakan telur rendah karbo (edisi lain)</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1tRDTkrdQcPwpr-npwELfuHTyCrhRgHWf/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="resep mpasi - mamypoko">
+        <div class="card-num">68</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Resep MPASI - MAMYPOKO</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1pcJ5O5QLLivH5KcdefTrKHDjIP9ZjrL_/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="resep panjang umur, sehat sembuh">
+        <div class="card-num">69</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Resep panjang umur, sehat sembuh</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1JAS3aS_sTh3ckWCOuNdPAHhsoD0nEeVH/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="resep simple frida">
+        <div class="card-num">70</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Resep simple Frida</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1HE56TMdm4lGUDLQWacloXd7c6QaF3mWZ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="seoul food korean cookbook korean cooking">
+        <div class="card-num">71</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Seoul food Korean cookbook Korean cooking</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/184ldGIxDz9MXhmmZEmEB0BqxJsdb7AGF/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="spicy padang cooking">
+        <div class="card-num">72</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Spicy Padang cooking</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1BMTkbUri4DTUjT5CkJxE5cCqjhLm1St1/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="starbucks copycat make your favorit">
+        <div class="card-num">73</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Starbucks copycat make your favorit</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1zxZROlKRhE1BmT7PT49oNK7AnuKvJkO8/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="tanoshii wagashi little bites of japanese">
+        <div class="card-num">74</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Tanoshii wagashi little bites of japanese</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1FH-0DtLPLWQgiN8XDloQKTALbfK3WZ2G/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="teriyaki discover a japanese sauce">
+        <div class="card-num">75</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Teriyaki discover a Japanese sauce</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1pFWYGam9nMLnGg3On1YlQkjydDAYd0e9/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="the baking bible 150 cake recipes">
+        <div class="card-num">76</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">The baking bible 150 cake recipes</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1ddceU8qBgHDprKH_b6MDbzyjpx9W4n2t/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="the italian baker, revised the classic">
+        <div class="card-num">77</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">The Italian baker, revised the classic</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1bSppa1zvPltZYL8m7CsslQkOnESjfB89/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="the pistachio cookbook">
+        <div class="card-num">78</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">The pistachio cookbook</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1r83OU0T5hREjOp8pcwuXHTmIEPmkQYN3/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="the ultimate starbucks coffe recipes book">
+        <div class="card-num">79</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">The ultimate Starbucks coffe recipes book</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1wPW62mFnQEyJYfThMN2axQcH6H9YqIQR/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="the unofficial sims cookbook from baked">
+        <div class="card-num">80</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">The unofficial Sims cookbook from baked</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1bm-H3o5bGi_TMonI8qmppC2D3_NQqNq5/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="the unofficial studio ghibli cookbook">
+        <div class="card-num">81</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">The unofficial studio Ghibli cookbook</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1Ma0kgUsajPAPiTVo5mvoor8k-7rx9uTi/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="tuti soenardi 48 tahun mengabdi dan berkarya di dunia gizi dan kuliner">
+        <div class="card-num">82</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Tuti soenardi 48 tahun mengabdi dan berkarya di dunia gizi dan kuliner</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/10bqiyae9bER88V_XgDhIfOOMBCen4YB8/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="variasi kue sus 25 resep kue paling laku di jual">
+        <div class="card-num">83</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Variasi kue sus 25 resep kue paling laku di jual</h3>
+        <a class="card-btn" href="https://drive.google.com/file/d/1ZgnfH8HsHafziBO7PUtqvv9DG-fcyUXN/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+      <article class="card" data-title="bonus meal prepare">
+        <div class="card-num">84</div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4.5C4 3.67 4.67 3 5.5 3H11V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 4.5C20 3.67 19.33 3 18.5 3H13V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Bonus meal prepare</h3>
+        <a class="card-btn" href="https://drive.google.com/drive/folders/1QWNCQUxqf6wLa4ZpHq91mDs52tkE4KMG" target="_blank" rel="noopener noreferrer">Klik di Sini</a>
+      </article>
+    </section>
+
+    <p class="empty-state" id="emptyState">Tidak ada judul yang cocok dengan pencarian Anda.</p>
+
+    <footer>
+      &copy; Kumpulan Resep Masakan Bunda · Dibuat untuk memudahkan akses koleksi resep
+    </footer>
+  </div>
+
+<script>
+  const input = document.getElementById('searchInput');
+  const cards = Array.from(document.querySelectorAll('.card'));
+  const emptyState = document.getElementById('emptyState');
+  const resultCount = document.getElementById('result-count');
+  const total = cards.length;
+
+  function updateCount(visible) {
+    resultCount.textContent = visible === total
+      ? `Menampilkan semua ${total} e-book`
+      : `Menampilkan ${visible} dari ${total} e-book`;
+  }
+  updateCount(total);
+
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let visible = 0;
+    cards.forEach(card => {
+      const match = card.dataset.title.includes(q);
+      card.style.display = match ? '' : 'none';
+      if (match) visible++;
+    });
+    emptyState.style.display = visible === 0 ? 'block' : 'none';
+    updateCount(visible);
+  });
+</script>
+</body>
+</html>
